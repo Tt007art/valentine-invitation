@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הצעה ליום האהבה ❤️</title>
+
+<style>
+/* ===== בסיס ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #b30000, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ===== אימוג'ים ברקע ===== */
+.bg {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.5;
+  animation: float 6s ease-in-out infinite;
+}
+.bg:nth-child(even) { animation-duration: 8s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity: .4; }
+  50% { transform: translateY(-25px); opacity: .8; }
+}
+
+/* ===== מעטפת פועמת (כל המסך הלבן) ===== */
+.wrapper {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* ===== כרטיס ===== */
+.card {
+  background: white;
+  border-radius: 34px;
+  padding: 36px 26px 44px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 25px 55px rgba(0,0,0,.25);
+}
+
+/* ===== לב פועם אמיתי ===== */
+.heart {
+  font-size: 66px;
+  margin-bottom: 10px;
+  animation: heartbeat 1.1s infinite;
+}
+
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  14%  { transform: scale(1.25); }
+  28%  { transform: scale(1); }
+  42%  { transform: scale(1.2); }
+  70%  { transform: scale(1); }
+}
+
+/* ===== טקסט ===== */
+.main { font-size: 24px; color: #8b0000; margin: 14px 0; }
+.sub  { font-size: 18px; color: #aa0044; }
+.date { font-size: 15px; color: #b30000; margin: 10px 0 22px; }
+
+/* ===== כפתורים ===== */
+.buttons { position: relative; height: 170px; }
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #b30000;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 12px 24px rgba(179,0,0,.45);
+  animation: heartbeat 1.3s infinite;
+}
+
+#yes span {
+  display: inline-block;
+  animation: heartbeat 1.3s infinite;
+}
+
+#no {
+  background: white;
+  color: #b30000;
+  border: 2px solid #b30000;
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hint {
+  display: none;
+  font-size: 13px;
+  margin-top: 12px;
+  color: #444;
+}
+
+/* ===== קונפטי ===== */
+.confetti {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  animation: fall 2.2s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- רקע -->
+<div class="bg" style="top:8%;left:6%">✨</div>
+<div class="bg" style="top:12%;right:8%">💞</div>
+<div class="bg" style="bottom:12%;left:10%">✨</div>
+<div class="bg" style="bottom:16%;right:12%">💞</div>
+
+<div class="wrapper" id="wrapper">
+  <div class="card" id="card">
+    <div class="heart">❤️</div>
+
+    <div class="main">יהושוע רוצה להיות הדייט שלי ליום האהבה?</div>
+    <div class="sub">מתהילה הנסיכה שלך 🥰</div>
+    <div class="date">14.2.2026 ❣️</div>
+
+    <div class="buttons">
+      <button id="yes"><span>✨ כן ✨</span></button>
+      <button id="no">לא</button>
+      <div class="hint" id="hint">😏 נראה לי שאתה יודע מה התשובה הנכונה…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const hint = document.getElementById("hint");
+const box = document.querySelector(".buttons");
+
+function moveNo() {
+  hint.style.display = "block";
+  const maxX = box.clientWidth - noBtn.offsetWidth;
+  const maxY = box.clientHeight - noBtn.offsetHeight;
+  noBtn.style.left = Math.random()*maxX + "px";
+  noBtn.style.top  = Math.random()*maxY + "px";
+}
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* קונפטי */
+function confettiBurst() {
+  for (let i=0;i<45;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.textContent=["❤️","🤍","💖"][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+"vw";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2200);
+  }
+}
+
+/* מעבר למסך שני */
+document.getElementById("yes").addEventListener("click",()=>{
+  document.getElementById("card").innerHTML = `
+    <div class="heart">💕💖💕</div>
+   
+    <div class="main">יששש! 🎉</div>
+    <div class="sub">😍 ידעתי שתגיד כן 😍</div>
+    <div class="date">אני כל כך שמחה! נתראה ביום האהבה! ❤️‍🔥</div>
+
+    <button style="background:#b30000;color:white;margin-bottom:12px;">14.2.2026</button>
+    <div style="background:#b30000;color:white;padding:14px 20px;border-radius:22px;">
+      אוהבת אותך עד האינסוף ומעבר לו 😍
+    </div>
+  `;
+  confettiBurst();
+  setTimeout(confettiBurst,700);
+  setTimeout(confettiBurst,1400);
+});
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
